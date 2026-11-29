@@ -1,10 +1,17 @@
 {
   "GAS_URL": "https://script.google.com/macros/s/AKfycbyi0Ft0XQtzcJUNyGWd4SF-isIKl5gW8ANhwBm7iWQossIuOGyXiC_inruOXF_M4MaV/exec",
   "GOOGLE_CLIENT_ID": "423060878330-9jb6rn4i2lr4lalgvuv39nu6acb8ukcp.apps.googleusercontent.com",
-  "BOOKMARKLET_VERSION": "4.1.8",
+  "BOOKMARKLET_VERSION": "4.1.9",
   "BOOKMARKLET_FILE": "roster-bookmarklet.txt",
-  "BOOKMARKLET_BYTES": 253372,
+  "BOOKMARKLET_BYTES": 255000,
   "BOOKMARKLET_CHANGELOG": [
+    {
+      "version": "4.1.9",
+      "items": [
+        "作業設定：有學姐未繳作業的課，不論有沒有人上傳過都讀官網作業設定（空白範本），每門課記讀取時間",
+        "讀過、沒有空白範本的作業，學院學習管理不列為作業（沒讀過的照列）"
+      ]
+    },
     {
       "version": "4.1.8",
       "items": [
@@ -236,5 +243,5 @@
     }
   ],
   "ADMIN": "admin/",
-  "BUILD": "2026.11.23_1631"
+  "BUILD": "2026.11.29_1206"
 }
