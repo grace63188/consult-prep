@@ -12,7 +12,7 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
 <title>諮詢前準備｜G.R.A.C.E Academy</title>
-<script>window.CONSULT_CONFIG = {"GAS_URL": "https://script.google.com/macros/s/AKfycbyi0Ft0XQtzcJUNyGWd4SF-isIKl5gW8ANhwBm7iWQossIuOGyXiC_inruOXF_M4MaV/exec", "MODE": "gas", "BUILD": "2026.11.16_0322"};</script>
+<script>window.CONSULT_CONFIG = {"GAS_URL": "https://script.google.com/macros/s/AKfycbyi0Ft0XQtzcJUNyGWd4SF-isIKl5gW8ANhwBm7iWQossIuOGyXiC_inruOXF_M4MaV/exec", "MODE": "gas", "BUILD": "2026.12.01_1554"};</script>
 <style>
 :root{color-scheme:dark;--bg:#0A0F18;--box:#121A26;--line:#2A3A4E;--acc:#7CB8EC;--acc2:#A8D4F5;--t1:#FFFFFF;--t2:#C9D3DF;--t3:#8A97A8;--creamA:#F4E9D6;--creamB:#D9C3A0;--ink:#2A1F12}
 *{box-sizing:border-box}
@@ -69,6 +69,24 @@ footer{text-align:center;font-size:11px;letter-spacing:.2em;color:var(--t3);marg
 .it .pb{height:4px;border-radius:99px;background:#1A2638;margin-top:5px;overflow:hidden}.it .pb i{display:block;height:100%;background:var(--acc)}
 .it .x{border:0;background:none;color:var(--t3);font-size:18px;width:36px;height:36px;cursor:pointer}.it .rt{border:0;border-radius:99px;padding:6px 12px;background:var(--acc);color:#0A1A2A;font:inherit;font-weight:700;font-size:13px;cursor:pointer}
 .pick.two{grid-template-columns:1fr 1fr}
+/* v95 補充資料請求：逐項上傳 */
+.rq-prog{display:flex;align-items:center;gap:10px;margin:0 0 14px;font-size:14px;color:var(--t2)}.rq-prog b{color:#7FE0B0}
+.rq-prog .bar{flex:1;height:6px;border-radius:99px;background:#1A2638;overflow:hidden}.rq-prog .bar i{display:block;height:100%;background:#7FE0B0;transition:width .3s}
+.rq{margin-bottom:12px}.rq.done{border-color:rgba(127,224,176,.45)}
+.rq-h{display:flex;align-items:flex-start;gap:10px}.rq-no{flex:0 0 26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#1A2638;color:var(--acc2);font-size:13px;font-weight:700;margin-top:1px}
+.rq-t{flex:1;min-width:0;font-weight:700;font-size:16px;line-height:1.5;word-break:break-word}.rq-tag{flex:0 0 auto;font-size:12px;font-weight:700;padding:2px 10px;border-radius:99px}
+.rq-tag.ok{background:rgba(127,224,176,.16);color:#7FE0B0}.rq-tag.no{background:rgba(255,176,158,.14);color:#FFB09E}
+.rq-nt{font-size:14px;color:var(--t2);margin:6px 0 0 36px;white-space:pre-wrap;word-break:break-word}
+.rq-ex{display:flex;align-items:center;gap:10px;margin:10px 0 0 36px;padding:8px 10px;border-radius:10px;border:1px dashed var(--line)}
+.rq-ex .th{flex:0 0 52px;width:52px;height:52px;border-radius:8px;background:linear-gradient(135deg,#22324a,#3c5577);display:grid;place-items:center;color:var(--acc2);font-size:11px;font-weight:700}
+.rq-ex .tx{flex:1;min-width:0;font-size:13px;color:var(--t2);overflow:hidden;text-overflow:ellipsis}.rq-ex .tx b{display:block;color:var(--t1);font-size:13.5px}
+.rq-ex button{border:0;background:none;color:var(--acc2);font:inherit;font-size:14px;cursor:pointer;min-height:44px;padding:0 6px}
+.rq .pick,.rq .ups,.rq .got{margin-left:36px}.rq .got{display:grid;gap:8px;margin-top:10px}
+.rq .more{margin:10px 0 0 36px;font-size:14px;color:var(--acc2);background:none;border:0;padding:6px 0;cursor:pointer;font-family:inherit;min-height:44px}
+.rq-ov{position:fixed;inset:0;z-index:20;background:rgba(5,8,14,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px}
+.rq-ov img{max-width:100%;max-height:78vh;border-radius:10px}.rq-ov .x{margin-top:14px;min-width:160px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--box);color:var(--t1);font:inherit;cursor:pointer}
+.rq-ov a{color:var(--acc2);margin-top:12px}
+@media (max-width:380px){.rq .pick,.rq .ups,.rq .got,.rq-nt,.rq-ex,.rq .more{margin-left:0}}
 .pvbar{position:sticky;top:0;z-index:5;margin:-20px -16px 16px;padding:8px 16px;background:#6B4FD8;color:#fff;font-size:13px;font-weight:700;text-align:center;letter-spacing:.04em}.pick .cam[hidden]{display:none}
 </style>
 </head>
@@ -182,6 +200,7 @@ footer{text-align:center;font-size:11px;letter-spacing:.2em;color:var(--t3);marg
     }
     if (!C.GAS_URL) { fail('預覽模式：正式網站會讀取上傳空間'); return; }
     call('lms_up_get', PV ? { preview: true } : {}, function (d) {
+      if (d.items && d.items.length) { itemMode(d); return; }   /* v95 補充資料請求：需要的資料逐項上傳 */
       $('sp').style.display = 'none';
       document.title = '上傳空間・' + String(d.label || '').replace('・', ' ') + '｜G.R.A.C.E Academy';
       $('ttl').textContent = '上傳空間・' + String(d.label || '').replace('・', ' ');
@@ -210,9 +229,108 @@ footer{text-align:center;font-size:11px;letter-spacing:.2em;color:var(--t3);marg
       })();
     });
   }
+  /* ── v95 補充資料請求：需要的資料逐項列出，每一項各自上傳；已交／未交、已交 n／m 項；校長附的範例檔 ── */
+  function itemMode(d) {
+    var items = d.items, open = d.status === 'open' && !PV, Q = {}, got = {};
+    var IC = { img: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="M4 17l5-4.5 4 3.5 3-2.5 4 3.5"/></svg>', cam: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l1.6-2h6.8L17 8h3v11H4z"/><circle cx="12" cy="13.5" r="3.6"/></svg>', doc: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/></svg>' };
+    var coarse = false; try { coarse = !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches); } catch (e) { coarse = false; }
+    items.forEach(function (it) { Q[it.id] = []; });
+    $('sp').style.display = 'none'; $('pill').textContent = '補充資料';
+    var en = document.querySelector('.en'); if (en) en.textContent = 'MATERIAL REQUEST';
+    document.title = '補充資料｜G.R.A.C.E Academy';
+    $('ttl').textContent = '校長需要的補充資料';
+    var due = d.dueAt ? fmt(d.dueAt) : (d.due || '');
+    $('sub').textContent = d.status === 'closed' ? '此上傳空間已關閉，有需要請聯繫官方 LINE' : (d.name ? d.name + '學姐，' : '') + '請把下面每一項分開上傳' + (due ? '（' + due + ' 前）' : '');
+    var app = $('app'); app.innerHTML = ''; app.hidden = false;
+    var prog = el('div', 'rq-prog'); prog.setAttribute('role', 'status'); app.appendChild(prog);
+    var list = el('div'); app.appendChild(list);
+    var foot = el('div', 'box'); foot.innerHTML = '<label for="rqtxt" style="font-size:14px;color:var(--t2)">想補充說明的話（選填）</label><textarea id="rqtxt" maxlength="100" style="min-height:64px" placeholder="例：第 2 張是最新版本"></textarea><div class="row"><button class="send" id="rqsend" type="button">送出給校長</button></div><p class="hint">圖片 jpg・png・heic，文件 PDF・Word・Excel・PowerPoint・ZIP；每個 50 MB 內；送出後校長就會收到，之後還可以再補</p><p class="st" id="rqst" role="status"></p>';
+    if (open) app.appendChild(foot);
+    var stx = function (m, err) { var n = $('rqst'); if (n) { n.textContent = m || ''; n.className = 'st' + (err ? ' err' : ''); } };
+    function countGot() { var n = 0; items.forEach(function (it) { if ((got[it.id] || []).length) n++; }); return n; }
+    function drawProg() { var n = countGot(); prog.innerHTML = ''; prog.appendChild(el('span')).innerHTML = '已交 <b>' + n + '</b>／' + items.length + ' 項'; var bar = el('span', 'bar'), i = el('i'); i.style.width = Math.round(n / items.length * 100) + '%'; bar.appendChild(i); prog.appendChild(bar); }
+    function fileIt(f, cls, txt) { var w = el('div', 'it'), tn = el('span', 'tn', IMG.test(f.name) ? '圖片' : ((/\.([a-z0-9]+)$/i.exec(f.name) || [])[1] || '檔').toUpperCase()), mn = el('div'); mn.style.minWidth = '0'; mn.appendChild(el('div', 'nm', f.name)); mn.appendChild(el('div', 's ' + cls, txt)); w.appendChild(tn); w.appendChild(mn); w.appendChild(el('span')); return w; }
+    function drawItem(it, k) {
+      var g = got[it.id] || [], q = Q[it.id], box = el('div', 'box rq' + (g.length ? ' done' : '')); box.setAttribute('data-item', it.id);
+      var h = el('div', 'rq-h'); h.appendChild(el('span', 'rq-no', String(k + 1))); h.appendChild(el('span', 'rq-t', it.t)); h.appendChild(el('span', 'rq-tag ' + (g.length ? 'ok' : 'no'), g.length ? '已交' : '未交')); box.appendChild(h);
+      if (it.note) box.appendChild(el('p', 'rq-nt', it.note));
+      if (it.ex) { var ex = el('div', 'rq-ex'), th = el('span', 'th', '範例'), tx = el('span', 'tx'), b = el('button', '', '查看'); tx.appendChild(el('b', '', '校長附的範例')); tx.appendChild(document.createTextNode(it.ex.name)); b.type = 'button'; b.setAttribute('data-ex', it.id); b.onclick = function () { showEx(it, b); }; ex.appendChild(th); ex.appendChild(tx); ex.appendChild(b); box.appendChild(ex); }
+      if (g.length) { var gl = el('div', 'got'); g.forEach(function (f) { gl.appendChild(fileIt(f, 'ok', fmt(f.at) + '・' + size(f.size) + (f.by === 'staff' ? '・校長代收' : f.by === 'line' ? '・LINE 傳來' : ''))); }); box.appendChild(gl); }
+      if (open) {
+        var showPick = !g.length || q.length || box.getAttribute('data-more') || it._more;
+        if (showPick) {
+          var pk = el('div', 'pick' + (coarse ? '' : ' two')); pk.setAttribute('aria-label', '上傳「' + it.t + '」');
+          [['img', '從相簿選取', 'image/*,.heic,.heif', true], ['cam', '拍照', 'image/*', false], ['doc', '選擇檔案', '.pdf,.docx,.xlsx,.pptx,.zip,.jpg,.jpeg,.png,.heic,.heif', true]].forEach(function (x) {
+            if (x[0] === 'cam' && !coarse) return;
+            var lb = el('label', x[0] === 'cam' ? 'cam' : ''), inp = el('input'); inp.type = 'file'; inp.hidden = true; inp.accept = x[2]; if (x[3]) inp.multiple = true; if (x[0] === 'cam') inp.setAttribute('capture', 'environment'); inp.setAttribute('data-fin', it.id);
+            inp.addEventListener('change', function () { addTo(it, this.files); this.value = ''; }); lb.appendChild(inp); lb.insertAdjacentHTML('beforeend', IC[x[0]]); lb.appendChild(document.createTextNode(x[1])); pk.appendChild(lb);
+          });
+          box.appendChild(pk);
+        } else { var mb = el('button', 'more', '＋ 再加檔案'); mb.type = 'button'; mb.onclick = function () { it._more = true; drawAll(); }; box.appendChild(mb); }
+        if (q.length) { var ups = el('div', 'ups'); q.forEach(function (x, i) {
+          var f = x.file, w = el('div', 'it' + (x.err ? ' err' : '')), tn = el('span', 'tn', IMG.test(f.name) ? '' : ((/\.([a-z0-9]+)$/i.exec(f.name) || [])[1] || '檔').toUpperCase());
+          if (IMG.test(f.name) && !/hei[cf]$/i.test(f.name) && x.url) { var im = el('img'); im.src = x.url; im.alt = ''; tn.appendChild(im); } else if (IMG.test(f.name)) tn.textContent = '圖片';
+          var mn = el('div'); mn.style.minWidth = '0'; mn.appendChild(el('div', 'nm', f.name));
+          if (x.off && !x.done) { var pb = el('div', 'pb'), bar = el('i'); bar.style.width = Math.round(x.off / f.size * 100) + '%'; pb.appendChild(bar); mn.appendChild(pb); }
+          mn.appendChild(el('div', 's' + (x.done ? ' ok' : x.err ? ' err' : ''), x.done ? '已上傳・' + size(f.size) : x.err ? x.err : x.off ? '上傳中 ' + Math.round(x.off / f.size * 100) + '%・' + size(x.off) + '／' + size(f.size) : '待送出・' + size(f.size)));
+          w.appendChild(tn); w.appendChild(mn);
+          if (!busy && !x.done) { var rm = el('button', 'x', '×'); rm.type = 'button'; rm.setAttribute('aria-label', '移除 ' + f.name); rm.onclick = function () { if (x.url) URL.revokeObjectURL(x.url); q.splice(i, 1); drawAll(); }; w.appendChild(rm); } else w.appendChild(el('span'));
+          ups.appendChild(w); }); box.appendChild(ups); }
+      }
+      return box;
+    }
+    function drawAll() { drawProg(); list.innerHTML = ''; items.forEach(function (it, k) { list.appendChild(drawItem(it, k)); }); var n = 0; items.forEach(function (it) { n += Q[it.id].length; }); var b = $('rqsend'); if (b) { b.disabled = busy; b.textContent = busy ? '上傳中…' : n ? '送出給校長（' + n + ' 個檔案）' : '送出給校長'; } }
+    function addTo(it, fl) {
+      Array.prototype.forEach.call(fl || [], function (f) {
+        var n = 0; items.forEach(function (x) { n += Q[x.id].length; });
+        if (n >= 10) { stx('一次最多 10 個檔案，送出後可以再補', true); return; }
+        if (f.size > 50 * 1024 * 1024) { stx('「' + f.name + '」超過 50 MB', true); return; }
+        if (!EXT.test(f.name)) { stx('「' + f.name + '」格式不支援', true); return; }
+        var x = { file: f, off: 0, item: it.id }; try { if (IMG.test(f.name) && window.URL) x.url = URL.createObjectURL(f); } catch (e) { /* 無預覽 */ }
+        Q[it.id].push(x); stx('');
+      });
+      drawAll();
+    }
+    function showEx(it, b) {
+      b.disabled = true; b.textContent = '讀取中…';
+      call('lms_up_ex', PV ? { item: it.id, preview: true } : { item: it.id }, function (x) {
+        b.disabled = false; b.textContent = '查看';
+        var bin = atob(x.b64 || ''), u8 = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+        var url = URL.createObjectURL(new Blob([u8], { type: x.mime || 'application/octet-stream' })), ov = el('div', 'rq-ov'); ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-label', '校長附的範例');
+        if (/^image\//.test(x.mime)) { var im = el('img'); im.src = url; im.alt = x.name; ov.appendChild(im); } else { ov.appendChild(el('p', 'sub', x.name)); var a = el('a', '', '開啟範例（PDF）'); a.href = url; a.target = '_blank'; a.rel = 'noopener'; a.download = x.name; ov.appendChild(a); }
+        var c = el('button', 'x', '關閉'); c.type = 'button'; c.onclick = function () { ov.remove(); setTimeout(function () { URL.revokeObjectURL(url); }, 60000); }; ov.appendChild(c); document.body.appendChild(ov); c.focus();
+      }, function (e) { b.disabled = false; b.textContent = '查看'; stx(e, true); });
+    }
+    function setGot(list0) { got = {}; (list0 || []).forEach(function (f) { (got[f.item] = got[f.item] || []).push(f); }); }
+    setGot(d.itemFiles); redrawHook = drawAll; drawAll();
+    if (PV) { var bar0 = el('div', 'pvbar', '預覽：學姐看到的畫面（唯讀，不能上傳）'); bar0.id = 'pvbar'; document.body.insertBefore(bar0, document.body.firstChild); }
+    var send = $('rqsend'); if (!send) return;
+    send.addEventListener('click', function () {
+      if (busy || PV) return;
+      var all = []; items.forEach(function (it) { all = all.concat(Q[it.id]); });
+      if (!all.length) { stx('請先在要交的那一項選擇圖片或檔案', true); return; }
+      busy = true; drawAll(); stx('上傳中…');
+      var errF = function (e) { busy = false; drawAll(); stx(/保留/.test(e) ? e : e + '（按「送出給校長」接續，已上傳的部分會保留）', true); };
+      var i = 0;
+      (function next() {
+        while (i < all.length && all[i].done) i++;
+        if (i >= all.length) {
+          stx('送出中…');
+          call('lms_up_post', { text: ($('rqtxt') || {}).value ? $('rqtxt').value.trim() : '', files: all.map(function (x) { return { id: x.ref.id, ref: x.ref.ref, name: x.ref.name, size: x.ref.size, item: x.item }; }) }, function () {
+            all.forEach(function (x) { if (x.url) URL.revokeObjectURL(x.url); }); items.forEach(function (it) { Q[it.id] = []; it._more = false; }); if ($('rqtxt')) $('rqtxt').value = '';
+            call('lms_up_get', {}, function (d2) { if (d2.items) { items = d2.items; items.forEach(function (it) { if (!Q[it.id]) Q[it.id] = []; }); } setGot(d2.itemFiles); busy = false; drawAll(); stx(countGot() === items.length ? '全部收到了，謝謝學姐🤍' : '已上傳，校長會收到🤍 還有 ' + (items.length - countGot()) + ' 項沒有交'); }, function () { busy = false; drawAll(); stx('已上傳，校長會收到🤍'); });
+          }, errF);
+          return;
+        }
+        stx('上傳「' + all[i].file.name + '」…'); drawAll();
+        upload(all[i], function () { i++; drawAll(); next(); }, errF);
+      })();
+    });
+  }
   /* ── 附檔：逐檔進度、失敗可重試（已上傳的部分保留） ── */
+  var redrawHook = null;   /* v95 逐項上傳：上傳進度改畫在各項裡 */
   function drawFiles() {
-    var box = $('files'); box.innerHTML = '';
+    var box = $('files'); if (!box) { if (redrawHook) redrawHook(); return; } box.innerHTML = '';
     files.forEach(function (it, i) {
       var f = it.file, w = el('div', 'it' + (it.err ? ' err' : '')), tn = el('span', 'tn', IMG.test(f.name) ? '' : ((/\.([a-z0-9]+)$/i.exec(f.name) || [])[1] || '檔').toUpperCase());
       if (IMG.test(f.name) && !/hei[cf]$/i.test(f.name) && it.url) { var im = el('img'); im.src = it.url; im.alt = ''; tn.appendChild(im); } else if (IMG.test(f.name)) tn.textContent = '圖片';
