@@ -1,10 +1,17 @@
 {
   "GAS_URL": "https://script.google.com/macros/s/AKfycbyi0Ft0XQtzcJUNyGWd4SF-isIKl5gW8ANhwBm7iWQossIuOGyXiC_inruOXF_M4MaV/exec",
   "GOOGLE_CLIENT_ID": "423060878330-9jb6rn4i2lr4lalgvuv39nu6acb8ukcp.apps.googleusercontent.com",
-  "BOOKMARKLET_VERSION": "4.1.9",
+  "BOOKMARKLET_VERSION": "4.1.10",
   "BOOKMARKLET_FILE": "roster-bookmarklet.txt",
-  "BOOKMARKLET_BYTES": 255000,
+  "BOOKMARKLET_BYTES": 259037,
   "BOOKMARKLET_CHANGELOG": [
+    {
+      "version": "4.1.10",
+      "items": [
+        "官網更新寫入後讀回是空的：再讀一次，仍是空的就依資料中心列出的日期格式再寫一次，結果附原因",
+        "輔導作業帶官網主檔編號，諮詢單與諮詢任務分得更準"
+      ]
+    },
     {
       "version": "4.1.9",
       "items": [
@@ -243,5 +250,5 @@
     }
   ],
   "ADMIN": "admin/",
-  "BUILD": "2026.11.29_1206"
+  "BUILD": "2026.12.02_0126"
 }
