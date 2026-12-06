@@ -1,10 +1,18 @@
 {
   "GAS_URL": "https://script.google.com/macros/s/AKfycbyi0Ft0XQtzcJUNyGWd4SF-isIKl5gW8ANhwBm7iWQossIuOGyXiC_inruOXF_M4MaV/exec",
   "GOOGLE_CLIENT_ID": "423060878330-9jb6rn4i2lr4lalgvuv39nu6acb8ukcp.apps.googleusercontent.com",
-  "BOOKMARKLET_VERSION": "4.1.12",
+  "BOOKMARKLET_VERSION": "4.1.13",
   "BOOKMARKLET_FILE": "roster-bookmarklet.txt",
-  "BOOKMARKLET_BYTES": 261489,
+  "BOOKMARKLET_BYTES": 264846,
   "BOOKMARKLET_CHANGELOG": [
+    {
+      "version": "4.1.13",
+      "items": [
+        "官網已刪除的輔導作業與預約，學院學習管理也標記為官網已刪除（整份清單讀完、筆數與官網相符才標記；保留原內容與刪除時間）",
+        "輔導作業逐頁讀到官網總筆數為止，不再停在 1,000 筆",
+        "預約明細的下單項目一次補讀 300 筆（同時 2 筆、每筆間隔 250 毫秒）"
+      ]
+    },
     {
       "version": "4.1.12",
       "items": [
@@ -262,5 +270,5 @@
     }
   ],
   "ADMIN": "admin/",
-  "BUILD": "2026.12.06_1424"
+  "BUILD": "2026.12.06_1906"
 }
