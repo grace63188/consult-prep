@@ -1,10 +1,18 @@
 {
   "GAS_URL": "https://script.google.com/macros/s/AKfycbyi0Ft0XQtzcJUNyGWd4SF-isIKl5gW8ANhwBm7iWQossIuOGyXiC_inruOXF_M4MaV/exec",
   "GOOGLE_CLIENT_ID": "423060878330-9jb6rn4i2lr4lalgvuv39nu6acb8ukcp.apps.googleusercontent.com",
-  "BOOKMARKLET_VERSION": "4.1.13",
+  "BOOKMARKLET_VERSION": "4.1.14",
   "BOOKMARKLET_FILE": "roster-bookmarklet.txt",
-  "BOOKMARKLET_BYTES": 264846,
+  "BOOKMARKLET_BYTES": 272957,
   "BOOKMARKLET_CHANGELOG": [
+    {
+      "version": "4.1.14",
+      "items": [
+        "官網已刪除的購課與作業、儲值訂單（已收款），學院學習管理也標記為官網已刪除（每天一次整份讀完才核對；連續兩次缺的是同一批才標記；保留原內容與刪除時間）",
+        "購課與作業官網沒有總筆數：讀到最後一頁、重讀最後一頁內容相同才算讀完，並逐位讀待確認學姐的清單核對",
+        "官網又出現的同一筆自動恢復"
+      ]
+    },
     {
       "version": "4.1.13",
       "items": [
@@ -270,5 +278,5 @@
     }
   ],
   "ADMIN": "admin/",
-  "BUILD": "2026.12.06_1906"
+  "BUILD": "2026.12.06_1933"
 }
