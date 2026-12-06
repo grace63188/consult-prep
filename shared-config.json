@@ -1,10 +1,16 @@
 {
   "GAS_URL": "https://script.google.com/macros/s/AKfycbyi0Ft0XQtzcJUNyGWd4SF-isIKl5gW8ANhwBm7iWQossIuOGyXiC_inruOXF_M4MaV/exec",
   "GOOGLE_CLIENT_ID": "423060878330-9jb6rn4i2lr4lalgvuv39nu6acb8ukcp.apps.googleusercontent.com",
-  "BOOKMARKLET_VERSION": "4.1.11",
+  "BOOKMARKLET_VERSION": "4.1.12",
   "BOOKMARKLET_FILE": "roster-bookmarklet.txt",
-  "BOOKMARKLET_BYTES": 259429,
+  "BOOKMARKLET_BYTES": 261489,
   "BOOKMARKLET_CHANGELOG": [
+    {
+      "version": "4.1.12",
+      "items": [
+        "諮詢預約帶下單項目：預約方式、預約期限、預約日期與時間，另讀預約明細的下單項目編號與品名（姓名、帳號、電話、地址、LINE ID 仍不送）"
+      ]
+    },
     {
       "version": "4.1.11",
       "items": [
@@ -256,5 +262,5 @@
     }
   ],
   "ADMIN": "admin/",
-  "BUILD": "2026.12.04_2128"
+  "BUILD": "2026.12.06_1424"
 }
